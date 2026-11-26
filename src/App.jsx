@@ -3,49 +3,72 @@ import { useState } from 'react'
 import './App.css'
 
 function App() {
+  const [listaAberta, setListaAberta] = useState(false)
   const [nomeBuscado, setNomeBuscado] = useState("")
   const [pesoNota, setPesoNota] = useState("")
   const [materialSelecionado, setMaterialSelecionado] = useState(null)
   const materiaisFiltrados = materiais.filter((item) => item.nome.toLowerCase().includes(nomeBuscado.toLowerCase()))
 
   return (
-    <>
-      <div><h1>Quantidade NF</h1></div>
+    <div className="app-container">
+      <header>
+        <div><h1>Quantidade NF</h1></div>
+      </header>
 
-      <input
-        type="text"
-        placeholder="Digite o nome do material (ex: chapa #28)..."
-        value={nomeBuscado}
-        onChange={(e) => setNomeBuscado(e.target.value)}
-      />
+      <main className="conteudo">
+        <div className="busca-wrapper">
+          <label htmlFor="buscaMaterial">Digite o nome do material:</label>
+          <input
+            type="text"
+            id="buscaMaterial"
+            onFocus={() => setListaAberta(true)}
+            placeholder="ex: chapa #28 ..."
+            value={nomeBuscado}
+            onChange={(e) => setNomeBuscado(e.target.value)}
+          />
 
-      <input
-        type="number"
-        placeholder="Peso da nota (kg)"
-        value={pesoNota}
-        onChange={(e) => setPesoNota(e.target.value)}
-      />
+          {listaAberta && (
+            <ul>
+              {materiaisFiltrados.map((item) => (
+                <li key={item.id} onClick={() => {
+                  setMaterialSelecionado(item)
+                  setNomeBuscado(item.nome)
+                  setListaAberta(false)
+                }}>
+                  {item.nome}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
 
-      <p>Itens encontrados: {materiaisFiltrados.length}</p>
+        <div className="peso-wrapper">
+          <label htmlFor="pesoNota">Digite o peso da nota:</label>
+          <input
+            type="number"
+            id="pesoNota"
+            placeholder="ex: 200kg"
+            value={pesoNota}
+            onChange={(e) => setPesoNota(e.target.value)}
+          />
 
-      <ul>
-        {materiaisFiltrados.map((item) => (
-          <li key={item.id} onClick={() => setMaterialSelecionado(item)}>
-            {item.nome}
-          </li>
-        ))}
-      </ul>
+          {materialSelecionado && pesoNota > 0 && (
+            <div className="resultado-card">
+              <p>
+                {`A quantidade na nota é de ${Math.round(pesoNota / materialSelecionado.pesoUnit)} unidades`}
+              </p>
+            </div>
+          )}
+        </div>
+      </main>
 
-       {materialSelecionado && pesoNota > 0 && (
-        <p>
-          { `A quantidade na nota é de ${Math.round(pesoNota / materialSelecionado.pesoUnit)} unidades` }
-        </p>
-      )}
+      <footer>
+        <p>&copy; Desenvolvido por José Anderson da Silva, 2026.</p>
+      </footer>
 
-    </>
+
+    </div>
   )
-
-
 
 }
 
