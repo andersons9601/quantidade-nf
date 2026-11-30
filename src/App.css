@@ -19,7 +19,7 @@ body {
 }
 
 input {
-  color: #a7f3d0;
+  color: #ffffff;
   font-size: 16px;
   border-radius: 9999px;
   background: #0f766e;
@@ -77,6 +77,8 @@ li:hover {
 
 .conteudo {
   flex: 1;
+  width: 100%;
+  max-width: 440px;
 }
 
 .resultado-card {
