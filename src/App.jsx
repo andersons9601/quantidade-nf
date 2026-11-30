@@ -12,7 +12,7 @@ function App() {
   return (
     <div className="app-container">
       <header>
-        <div><h1>Quantidade NF</h1></div>
+        <div> <img src="/logo.png" alt="Logo" /> <h1>Quantidade NF</h1> </div>
       </header>
 
       <main className="conteudo">
