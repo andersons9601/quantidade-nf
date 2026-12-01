@@ -7,7 +7,7 @@ function App() {
   const [nomeBuscado, setNomeBuscado] = useState("")
   const [pesoNota, setPesoNota] = useState("")
   const [materialSelecionado, setMaterialSelecionado] = useState(null)
-  const materiaisFiltrados = materiais.filter((item) => item.nome.toLowerCase().includes(nomeBuscado.toLowerCase()))
+  const materiaisFiltrados = materiais.filter((item) => item.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(nomeBuscado.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")))
 
   return (
     <div className="app-container">
