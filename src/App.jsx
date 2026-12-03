@@ -1,5 +1,5 @@
 import materiais from './data/materiais.json'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './App.css'
 
 function App() {
@@ -8,6 +8,33 @@ function App() {
   const [pesoNota, setPesoNota] = useState("")
   const [materialSelecionado, setMaterialSelecionado] = useState(null)
   const materiaisFiltrados = materiais.filter((item) => item.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(nomeBuscado.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")))
+  const containerRef = useRef(null)
+
+  useEffect(() => {
+    function listaFechadaClique(event) {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setListaAberta(false);
+      }
+    }
+
+    document.addEventListener('mousedown', listaFechadaClique);
+
+    function listaFechadaEsc(event) {
+      if (event.key === 'Escape') {
+        setListaAberta(false);
+      }
+    }
+
+
+
+    document.addEventListener('keydown', listaFechadaEsc);
+
+    return () => {
+      document.removeEventListener('mousedown', listaFechadaClique);
+      document.removeEventListener('keydown', listaFechadaEsc);
+    };
+
+  }, []);
 
   return (
     <div className="app-container">
@@ -16,7 +43,7 @@ function App() {
       </header>
 
       <main className="conteudo">
-        <div className="busca-wrapper">
+        <div ref={containerRef} className="busca-wrapper">
           <label htmlFor="buscaMaterial">Digite o nome do material:</label>
           <input
             type="text"
@@ -29,6 +56,7 @@ function App() {
 
           {listaAberta && (
             <ul>
+              {materiaisFiltrados.length === 0 && <li>Nenhum material encontrado</li>}
               {materiaisFiltrados.map((item) => (
                 <li key={item.id} onClick={() => {
                   setMaterialSelecionado(item)
@@ -59,7 +87,11 @@ function App() {
               </p>
             </div>
           )}
+
         </div>
+
+
+
       </main>
 
       <footer>

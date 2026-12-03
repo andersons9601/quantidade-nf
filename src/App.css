@@ -49,7 +49,7 @@ input::placeholder {
   right: 0;
   list-style: none;
   padding: 0;
-  margin: 4px 0 0 0;
+  margin: -1px 18px 0 18px;
   background-color: #2c2f33;
   z-index: 10;
 }
@@ -60,20 +60,24 @@ input::placeholder {
   position: relative;
   margin-left: 16px;
   margin-right: 16px;
+  margin-top: 12px;
 }
 
 ul {
   max-height: 220px;
   overflow-y: auto;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
 }
 
 li {
   padding: 12px 16px;
   cursor: pointer;
+  background-color: #0f766e;
 }
 
 li:hover {
-  background-color: #3c3f45;
+  background-color: #0d9488;
 }
 
 .conteudo {
@@ -93,7 +97,6 @@ li:hover {
 
 footer {
   text-align: center;
-  padding: 16px;
   background-color: #1c1f23;
   color: #ffffff;
   font-size: 14px;
@@ -111,7 +114,6 @@ footer {
 
 header {
   background-color: #1c1f23;
-  padding: 16px 24px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   width: 100%;
