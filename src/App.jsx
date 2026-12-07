@@ -9,6 +9,16 @@ function App() {
   const [materialSelecionado, setMaterialSelecionado] = useState(null)
   const materiaisFiltrados = materiais.filter((item) => item.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(nomeBuscado.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")))
   const containerRef = useRef(null)
+  const resetCampos = () => { setNomeBuscado(""); setPesoNota(""); setMaterialSelecionado(null); setListaAberta(false) };
+  const [darkMode, setDarkMode] = useState(true);
+
+  useEffect(() => {
+      if (darkMode) {
+        document.body.classList.remove('light');
+      } else {
+        document.body.classList.add('light');
+      }
+    }, [darkMode]);
 
   useEffect(() => {
     function listaFechadaClique(event) {
@@ -24,9 +34,8 @@ function App() {
         setListaAberta(false);
       }
     }
-
-
-
+    
+    document.addEventListener('mousedown', listaFechadaEsc);
     document.addEventListener('keydown', listaFechadaEsc);
 
     return () => {
@@ -39,7 +48,9 @@ function App() {
   return (
     <div className="app-container">
       <header>
-        <img src="/logo.png" alt="Logo" /> <h1>Quantidade NF</h1>
+        <img className="logo" src="/logo.png" alt="Logo" onClick={resetCampos} /> <h1>Quantidade NF</h1>
+        <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)}>{darkMode ? "☀️" : "🌙"}</button>
+
       </header>
 
       <main className="conteudo">
