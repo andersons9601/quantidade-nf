@@ -1,3 +1,5 @@
+/*Estilos globais e tema escuro padrão*/
+
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
 
 .app-container {
@@ -18,27 +20,9 @@ body {
   padding: 0;
 }
 
-body.light {
-  background: linear-gradient(135deg, #f0f2f5, #e1e4e8);
-  color: #1f2937;
-}
-
-body.light input {
-  background-color: #ccfbf1;
-  color: #2b3036;
-  border: 1px solid #0f766e;
-}
-
-body.light ul {
-  background: #ccfbf1;
-  color: #2b3036;
-}
-
 body.light li:hover {
-  background: #99f6e4;
-  color: #2b3036;
+  background-color: #094c43;
 }
-
 
 input {
   color: #ffffff;
@@ -51,11 +35,7 @@ input {
 }
 
 input::placeholder {
-  color: #a7f3d0;
-}
-
-input::placeholder.light {
-  color: #2b3036;
+  color: #929292;
 }
 
 .busca-wrapper {
@@ -130,7 +110,6 @@ footer {
   width: 100%;
 }
 
-
 @media (min-width: 768px) {
   .conteudo {
     max-width: 600px;
@@ -168,8 +147,47 @@ header img {
   }
 }
 
-  .busca-wrapper ul,
-  .resultado-card {
-    animation: fadeIn 0.3s ease-in-out;
+.busca-wrapper ul,
+.resultado-card {
+  animation: fadeIn 0.3s ease-in-out;
 
-  }
+}
+
+button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 15px;
+  width: 70px;
+  margin-left: auto;
+}
+
+/*Tema claro*/
+
+body.light {
+  background: linear-gradient(135deg, #eaf0f7, #c2d6f1);
+  color: #1f2937;
+}
+
+body.light header,
+body.light footer,
+body.light .resultado-card {
+  background-color: #a3b6cc;
+  color: #1f2937;
+}
+
+body.light h1 {
+  color: #1f2937;
+}
+
+body.light input {
+  background-color: #2bd3c2;
+  color: #1f2937;
+}
+
+body.light ul,
+body.light li {
+  background: #2bd3c2;
+  color: #1f2937;
+}
