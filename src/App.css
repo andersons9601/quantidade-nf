@@ -98,6 +98,12 @@ li:hover {
   margin-top: 16px;
   text-align: center;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4), 0 4px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resultado-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 6px 10px rgba(0, 0, 0, 0.3);
 }
 
 footer {
