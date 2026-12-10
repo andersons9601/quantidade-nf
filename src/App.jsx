@@ -26,10 +26,25 @@ function App() {
     function listaFechadaClique(event) {
       if (containerRef.current && !containerRef.current.contains(event.target)) {
         setListaAberta(false);
+
+        const textoNormalizado = nomeBuscado
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+
+        const materialValido = materiais.find(
+          (item) =>
+            item.nome
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "") === textoNormalizado);
+
+        if (!materialValido) {
+          setNomeBuscado("");
+          setMaterialSelecionado(null);
+        }
       }
     }
-
-    document.addEventListener('mousedown', listaFechadaClique);
 
     function listaFechadaEsc(event) {
       if (event.key === 'Escape') {
@@ -37,7 +52,7 @@ function App() {
       }
     }
 
-    document.addEventListener('mousedown', listaFechadaEsc);
+    document.addEventListener('mousedown', listaFechadaClique);
     document.addEventListener('keydown', listaFechadaEsc);
 
     return () => {
@@ -45,7 +60,7 @@ function App() {
       document.removeEventListener('keydown', listaFechadaEsc);
     };
 
-  }, []);
+  }, [nomeBuscado]);
 
   return (
     <div className="app-container">
@@ -114,7 +129,7 @@ function App() {
             onChange={(e) => setPesoNota(e.target.value)}
           />
 
-          {materialSelecionado && pesoNota > 0 && (
+          {materialSelecionado && materiais.some(m => m.id === materialSelecionado.id) && pesoNota > 0 && (
             <div className="resultado-card">
               <p>
                 {`A quantidade na nota é de ${Math.round(pesoNota / materialSelecionado.pesoUnit)} unidades`}
