@@ -2,6 +2,7 @@ import materiais from './data/materiais.json'
 import { useState, useEffect } from 'react'
 import './App.css'
 import { useClickOutside } from './useClickOutside'
+import { encontrarMaterialValido } from './utils/materiaisUtils'
 
 function App() {
   const [listaAberta, setListaAberta] = useState(false)
@@ -16,19 +17,7 @@ function App() {
   const containerRef = useClickOutside(() => {
     setListaAberta(false);
 
-    const textoNormalizado = nomeBuscado
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-
-    const materialValido = materiais.find(
-      (item) =>
-        item.nome
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "") === textoNormalizado);
-
-    if (!materialValido) {
+    if (!encontrarMaterialValido(nomeBuscado, materiais)) {
       setNomeBuscado("");
       setMaterialSelecionado(null);
     }
@@ -94,8 +83,10 @@ function App() {
           <input
             type="text"
             id="buscaMaterial"
+            role="combobox"
             aria-expanded={listaAberta}
             aria-autocomplete="list"
+            aria-controls="sugestoes-lista"
             onFocus={() => setListaAberta(true)}
             placeholder="ex: chapa #28 ..."
             value={nomeBuscado}
@@ -103,14 +94,18 @@ function App() {
           />
 
           {listaAberta && (
-            <ul>
-              {materiaisFiltrados.length === 0 && <li>Nenhum material encontrado</li>}
+            <ul id="sugestoes-lista" role="listbox">
+              {materiaisFiltrados.length === 0 && <li role="option">Nenhum material encontrado</li>}
               {materiaisFiltrados.map((item) => (
-                <li key={item.id} onClick={() => {
-                  setMaterialSelecionado(item)
-                  setNomeBuscado(item.nome)
-                  setListaAberta(false)
-                }}>
+                <li
+                  key={item.id}
+                  role="option"
+                  onClick={() => {
+                    setMaterialSelecionado(item)
+                    setNomeBuscado(item.nome)
+                    setListaAberta(false)
+                  }}
+                >
                   {item.nome}
                 </li>
               ))}
