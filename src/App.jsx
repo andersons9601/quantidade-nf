@@ -1,16 +1,40 @@
 import materiais from './data/materiais.json'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
+import { useClickOutside } from './useClickOutside'
 
 function App() {
   const [listaAberta, setListaAberta] = useState(false)
   const [nomeBuscado, setNomeBuscado] = useState("")
   const [pesoNota, setPesoNota] = useState("")
   const [materialSelecionado, setMaterialSelecionado] = useState(null)
-  const materiaisFiltrados = materiais.filter((item) => item.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(nomeBuscado.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")))
-  const containerRef = useRef(null)
-  const resetCampos = () => { setNomeBuscado(""); setPesoNota(""); setMaterialSelecionado(null); setListaAberta(false) };
   const [darkMode, setDarkMode] = useState(true);
+
+  const materiaisFiltrados = materiais.filter((item) => item.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(nomeBuscado.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")))
+
+  //Chama o Custom Hook diretamente no topo do componente (fora de useEffects)
+  const containerRef = useClickOutside(() => {
+    setListaAberta(false);
+
+    const textoNormalizado = nomeBuscado
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    const materialValido = materiais.find(
+      (item) =>
+        item.nome
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "") === textoNormalizado);
+
+    if (!materialValido) {
+      setNomeBuscado("");
+      setMaterialSelecionado(null);
+    }
+  });
+
+  const resetCampos = () => { setNomeBuscado(""); setPesoNota(""); setMaterialSelecionado(null); setListaAberta(false) };
 
   // Efeito para alternar entre os modos claro e escuro
   useEffect(() => {
@@ -21,46 +45,21 @@ function App() {
     }
   }, [darkMode]);
 
-  // Efeito para fechar a lista de materiais ao clicar fora dela ou pressionar a tecla Esc
+  // Efeito para fechar a lista com a tecla Esc
   useEffect(() => {
-    function listaFechadaClique(event) {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
-        setListaAberta(false);
-
-        const textoNormalizado = nomeBuscado
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
-
-        const materialValido = materiais.find(
-          (item) =>
-            item.nome
-              .toLowerCase()
-              .normalize("NFD")
-              .replace(/[\u0300-\u036f]/g, "") === textoNormalizado);
-
-        if (!materialValido) {
-          setNomeBuscado("");
-          setMaterialSelecionado(null);
-        }
-      }
-    }
-
-    function listaFechadaEsc(event) {
+    function handlekeyDown(event) {
       if (event.key === 'Escape') {
         setListaAberta(false);
       }
     }
 
-    document.addEventListener('mousedown', listaFechadaClique);
-    document.addEventListener('keydown', listaFechadaEsc);
+    document.addEventListener('keydown', handlekeyDown);
 
     return () => {
-      document.removeEventListener('mousedown', listaFechadaClique);
-      document.removeEventListener('keydown', listaFechadaEsc);
+      document.removeEventListener('keydown', handlekeyDown);
     };
 
-  }, [nomeBuscado]);
+  }, []);
 
   return (
     <div className="app-container">

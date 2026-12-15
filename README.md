@@ -1,16 +1,45 @@
-# React + Vite
+# Quantidade NF
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ferramenta web desenvolvida em **React** e **Vite** para cálculo rápido e preciso de quantidades de materiais a partir do peso em notas fiscais.
 
-Currently, two official plugins are available:
+##  Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Busca Inteligente de Materiais**: Filtro robusto com normalização (ignora acentos e maiúsculas/minúsculas).
+- **Base de Dados Completa**: Lista integrada com mais de 60 itens oficiais (chapas, tubos e perfis com pesos unitários precisos).
+- **Experiência de Usuário (UX) Refinada**:
+  - Fechamento automático da lista ao clicar fora (via Custom Hook `useClickOutside`) ou pressionar **ESC**.
+  - Validação automática de itens válidos.
+  - Animações suaves de transição (`fadeIn`) e efeitos visuais modernos (`hover` com elevação e sombra).
+- **Modo Claro / Escuro (Dark & Light Theme)**: Alternância dinâmica de tema com ícones SVG customizados.
+- **Acessibilidade (A11y)**: Atributos WAI-ARIA integrados para suporte a leitores de tela e navegação por teclado.
 
-## React Compiler
+##  Tecnologias Utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** (Componentes, Hooks customizados e gerenciamento de estado)
+- **Vite** (Build e empacotamento ultrarrápido)
+- **CSS3** (Variáveis, Flexbox, Grid e Animações)
+- **GitHub Pages** (Deploy automatizado)
 
-## Expanding the ESLint configuration
+##  Como rodar o projeto localmente
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**1. Clone o repositório:**
+   ```bash
+   git clone https://github.com/andersons9601/quantidade-nf.git
+   ```
+
+**2. Instale as dependências:**
+   ```bash
+   npm install
+```
+
+**3. Inicie o servidor de desenvolvimento:**
+   ```bash
+   npm run dev
+   ```
+
+<div align="center"> 
+<br>
+<br>
+Desenvolvido por <b>José Anderson da Silva</b> (2026).
+</div>
+  
