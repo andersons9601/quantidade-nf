@@ -1,8 +1,8 @@
-import materiais from './data/materiais.json'
 import { useState, useEffect } from 'react'
 import './App.css'
 import { useClickOutside } from './useClickOutside'
 import { encontrarMaterialValido } from './utils/materiaisUtils'
+import { supabase } from './supabaseClient'
 
 function App() {
   const [listaAberta, setListaAberta] = useState(false)
@@ -10,6 +10,7 @@ function App() {
   const [pesoNota, setPesoNota] = useState("")
   const [materialSelecionado, setMaterialSelecionado] = useState(null)
   const [darkMode, setDarkMode] = useState(true);
+  const [materiais, setMateriais] = useState([])
 
   const materiaisFiltrados = materiais.filter((item) => item.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(nomeBuscado.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")))
 
@@ -27,6 +28,27 @@ function App() {
 
   // Efeito para alternar entre os modos claro e escuro
   useEffect(() => {
+
+    async function carregarMateriais() {
+      const { data, error } = await supabase.from('materiais').select('*')
+      if (error) {
+        console.error('Erro ao buscar materiais:', error)
+      } else {
+        // Ajusta o nome da coluna do banco (peso_unit) para o formato que o app usa (pesoUnit)
+        const materiaisFormatados = data.map(item => ({
+          id: item.id,
+          nome: item.nome,
+          pesoUnit: Number(item.peso_unit)
+        }))
+        setMateriais(materiaisFormatados)
+      }
+    }
+    carregarMateriais()
+  }, []);
+
+
+  useEffect(() => {
+
     if (darkMode) {
       document.body.classList.remove('light');
     } else {
@@ -43,6 +65,7 @@ function App() {
     }
 
     document.addEventListener('keydown', handlekeyDown);
+
 
     return () => {
       document.removeEventListener('keydown', handlekeyDown);
