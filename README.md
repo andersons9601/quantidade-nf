@@ -4,20 +4,21 @@ Ferramenta web desenvolvida em **React** e **Vite** para cálculo rápido e prec
 
 ##  Funcionalidades
 
+- **Banco de Dados em Nuvem (Supabase)**: Lista completa de materiais gerenciada dinamicamente via PostgreSQL na nuvem (com segurança RLS configurada).
 - **Busca Inteligente de Materiais**: Filtro robusto com normalização (ignora acentos e maiúsculas/minúsculas).
-- **Base de Dados Completa**: Lista integrada com mais de 60 itens oficiais (chapas, tubos e perfis com pesos unitários precisos).
 - **Experiência de Usuário (UX) Refinada**:
-  - Fechamento automático da lista ao clicar fora (via Custom Hook `useClickOutside`) ou pressionar **ESC**.
+  - Fechamento automático da lista ao clicar fora (via Custom Hook modular `useClickOutside`) ou pressionar **ESC**.
   - Validação automática de itens válidos.
   - Animações suaves de transição (`fadeIn`) e efeitos visuais modernos (`hover` com elevação e sombra).
 - **Modo Claro / Escuro (Dark & Light Theme)**: Alternância dinâmica de tema com ícones SVG customizados.
-- **Acessibilidade (A11y)**: Atributos WAI-ARIA integrados para suporte a leitores de tela e navegação por teclado.
+- **Acessibilidade (A11y)**: Atributos WAI-ARIA integrados para suporte completo a leitores de tela e navegação por teclado.
 
 ##  Tecnologias Utilizadas
 
-- **React** (Componentes, Hooks customizados e gerenciamento de estado)
+- **React** (Componentes, Hooks customizados e gerenciamento de estado assíncrono)
 - **Vite** (Build e empacotamento ultrarrápido)
-- **CSS3** (Variáveis, Flexbox, Grid e Animações)
+- **Supabase / PostgreSQL** (Backend as a Service e banco de dados relacional)
+- **CSS3** (Flexbox, Grid, Variáveis e Animações)
 - **GitHub Pages** (Deploy automatizado)
 
 ##  Como rodar o projeto localmente
@@ -32,7 +33,13 @@ Ferramenta web desenvolvida em **React** e **Vite** para cálculo rápido e prec
    npm install
 ```
 
-**3. Inicie o servidor de desenvolvimento:**
+**3. Edite o arquivo src/supabaseClient.js com as suas credenciais do Supabase**
+   ```bash
+   import { createClient } from '@supabase/supabase-js'
+   export const supabase = createClient('SUA_URL', 'SUA_CHAVE_ANON')
+```
+
+**4. Inicie o servidor de desenvolvimento:**
    ```bash
    npm run dev
    ```
