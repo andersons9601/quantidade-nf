@@ -44,6 +44,9 @@ Ferramenta web desenvolvida em **React** e **Vite** para cálculo rápido e prec
    npm run dev
    ```
 
+**Manutenção e Nuvem (Supabase)**
+O projeto utiliza o Supabase como banco de dados relacional. Para manter o plano gratuito sempre ativo (evitando a pausa por inatividade de 7 dias), o repositório conta com um **GitHub Action** automatizado (`keep-alive.yml`) que realiza pings periódicos na API.
+
 <div align="center"> 
 <br>
 <br>
