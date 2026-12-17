@@ -76,7 +76,11 @@ function App() {
   return (
     <div className="app-container">
       <header>
-        <img className="logo" src="./logo.png" alt="Logo" onClick={resetCampos} /> <h1>Quantidade NF</h1>
+        <img className="logo" src="./logo.png" alt="Logo" onClick={resetCampos} />
+        <div className="header-title">
+          <h1>Quantidade NF</h1>
+          <p className="subtitle">Calcule a quantidade de materiais na nota fiscal pelo peso</p>
+        </div>
         <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-label={darkMode ? "Modo claro" : "Modo escuro"} title={darkMode ? "Modo claro" : "Modo escuro"}>
           {darkMode ? (
             /* Ícone de Sol */
@@ -118,7 +122,7 @@ function App() {
 
           {listaAberta && (
             <ul id="sugestoes-lista" role="listbox">
-              {materiaisFiltrados.length === 0 && <li role="option">Nenhum material encontrado</li>}
+              {materiaisFiltrados.length === 0 && <li role="option">Material não encontrado, experimente chapa, tubo ou 24, 22 ...</li>}
               {materiaisFiltrados.map((item) => (
                 <li
                   key={item.id}
@@ -141,6 +145,7 @@ function App() {
           <input
             type="number"
             id="pesoNota"
+            className={materialSelecionado && !pesoNota ? "destaque" : ""}
             placeholder="ex: 200kg"
             value={pesoNota}
             onChange={(e) => setPesoNota(e.target.value)}
