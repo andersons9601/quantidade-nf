@@ -111,6 +111,7 @@ function App() {
             type="text"
             id="buscaMaterial"
             role="combobox"
+            className={!nomeBuscado ? "destaque" : ""}
             aria-expanded={listaAberta}
             aria-autocomplete="list"
             aria-controls="sugestoes-lista"
