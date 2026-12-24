@@ -2,6 +2,8 @@
 
 Ferramenta web desenvolvida em **React** e **Vite** para cálculo rápido e preciso de quantidades de materiais a partir do peso em notas fiscais.
 
+Link do protótipo no **Figma**: https://www.figma.com/proto/n198nhbG2ef13FwqHyn7GB/quantidade-nf?node-id=0-1&t=gLajIBwwTtPHLLA9-1
+
 ##  Funcionalidades
 
 - **Banco de Dados em Nuvem (Supabase)**: Lista completa de materiais gerenciada dinamicamente via PostgreSQL na nuvem (com segurança RLS configurada).
