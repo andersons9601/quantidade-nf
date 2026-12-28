@@ -13,6 +13,15 @@
   width: 100%;
 }
 
+html {
+  background-color: #2b3036;
+  overscroll-behavior-y: none; /* Trava o efeito elástico branco no topo/fundo do celular */
+}
+
+body.light html {
+  background-color: #eaf0f7;
+}
+
 html,
 body {
   text-align: center;
