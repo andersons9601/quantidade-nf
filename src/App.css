@@ -173,13 +173,18 @@ header img {
 .subtitle {
   font-size: 11px;
   opacity: 0.85;
-  margin: 4px 0 0 0;
+  margin: 4px auto 0 auto;
   display: inline-block;
+  width: 0;
   overflow: hidden;
   white-space: nowrap;
   border-right: 2px solid #2bd3c2;
-  max-width: 100%;
-  animation: typing 3s steps(45, end) forwards, blink-caret 0.75s step-end infinite;
+  animation: typing 3.5s steps(56, end) forwards, blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 56ch; /* 56ch corresponde exatamente ao número de caracteres da frase */ }
 }
 
 /* Botão de Tema */
@@ -241,11 +246,6 @@ footer {
   0% { transform: scale(1); }
   50% { transform: scale(1.03); border-color: #2bd3c2; }
   100% { transform: scale(1); }
-}
-
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
 }
 
 @keyframes blink-caret {
